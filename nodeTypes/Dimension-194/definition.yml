@@ -129,14 +129,14 @@ metadata:
         type: textBox
         default: "1"
         isRequired: false
-        enableIf: "{% if node.materializationType == 'table' %} true {% else %} false {% endif %}"
+        enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
 
       - displayName: Surrogate Key Increment
         attributeName: identityIncrement
         type: textBox
         default: "1"
         isRequired: false
-        enableIf: "{% if node.materializationType == 'table' %} true {% else %} false {% endif %}"
+        enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
 
     - groupName: Zero Key Record Options
       items:

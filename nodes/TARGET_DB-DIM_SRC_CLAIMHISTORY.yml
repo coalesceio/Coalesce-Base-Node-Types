@@ -5,19 +5,19 @@ operation:
   config:
     customZeroKeyValues:
       items:
-        - columnNameDefault: null
-          columnValueDefault: ""
+        - {}
     groupByAll: false
     identityIncrement: "1"
     identityStart: "103387530"
     insertStrategy: UNION ALL
     insertZeroKey: false
-    insertZeroKeyAdvanced: true
+    insertZeroKeyAdvanced: false
     insertZeroKeyBol: "TRUE"
     insertZeroKeyDate: 01-01-1900
     insertZeroKeyStr: UNKNOWN
     insertZeroKeySurrogateKey: "0"
     insertZeroKeyTimestamp: "1900-01-01 00:00:00.000"
+    lastModifiedColumn: ""
     lastModifiedComparison: false
     orderby: false
     orderbycolumn:

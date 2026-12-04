@@ -7,7 +7,7 @@ operation:
       items:
         - {}
     groupByAll: false
-    identityIncrement: "1"
+    identityIncrement: "2"
     identityStart: "103387530"
     insertStrategy: UNION ALL
     insertZeroKey: false

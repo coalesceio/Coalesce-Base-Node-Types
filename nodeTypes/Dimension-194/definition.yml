@@ -124,19 +124,30 @@ metadata:
         default: false
         enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
 
+      - type: toggleButton
+        attributeName: surrogateKeyOverride
+        displayName: Surrogate Key Override
+        default: false
+        enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
+
+      - type: label
+        attributeName: surrogateKeyInfo
+        displayName: Surrogate key start and increment values can only be overridden during the initial deployment.
+        enableIf: "{% if config.surrogateKeyOverride %} true {% else %} false {% endif %}"
+
       - displayName: Surrogate Key Start Value
         attributeName: identityStart
         type: textBox
         default: "1"
         isRequired: false
-        enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
+        enableIf: "{% if (node.materializationType == 'table' or node.materializationType == 'transient table') and config.surrogateKeyOverride %} true {% else %} false {% endif %}"
 
       - displayName: Surrogate Key Increment
         attributeName: identityIncrement
         type: textBox
         default: "1"
         isRequired: false
-        enableIf: "{% if node.materializationType == 'table' or node.materializationType == 'transient table'%} true {% else %} false {% endif %}"
+        enableIf: "{% if (node.materializationType == 'table' or node.materializationType == 'transient table') and config.surrogateKeyOverride %} true {% else %} false {% endif %}"
 
     - groupName: Zero Key Record Options
       items:

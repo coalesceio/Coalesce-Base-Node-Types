@@ -26,6 +26,7 @@ operation:
     postSQL: ""
     preSQL: ""
     selectDistinct: false
+    surrogateKeyOverride: true
     testsEnabled: false
     truncateBefore: false
     type2Dimension: false
@@ -61,6 +62,7 @@ operation:
           stepCounter: 8abb4a7f-00ad-4ea4-8a42-07dbbdfd3204
         config: {}
         dataType: NUMBER(10,0)
+        defaultValue: "0"
         description: ""
         isBusinessKey: true
         name: CLAIM_ID
@@ -76,9 +78,10 @@ operation:
           stepCounter: 8abb4a7f-00ad-4ea4-8a42-07dbbdfd3204
         config: {}
         dataType: VARCHAR(50)
+        defaultValue: "'0'"
         description: ""
         name: CLAIM_NUMBER
-        nullable: true
+        nullable: false
         sourceColumnReferences:
           - columnReferences:
               - columnCounter: 64968318-4bc5-4e35-ba71-9a5af98d2134

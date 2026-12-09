@@ -221,6 +221,9 @@ The Persistent Stage Node type has two configuration groups:
 | **Distinct** | Toggle: True or False<br/>**True**: Group by All is invisible. DISTINCT data is chosen for processing<br/>**False**: Group by All is visible |
 | **Group by All** | Toggle: True or False<br/>**True**: DISTINCT is invisible. Data is grouped by all columns for processing<br/>**False**: DISTINCT is visible |
 | **Order By** | Toggle: True or False<br/>**True**: Sort column and sort order drop down are visible and are required to form order by clause<br/>**False**: Sort column and sort order drop down are invisible |
+| **Surrogate Key Override** | Toggle: True or False<br/>Visible only when Create As is Table.<br/>**True**: Surrogate Key Start Value and Surrogate Key Increment are visible, and the surrogate key column is created as `IDENTITY(<start>, <increment>)`<br/>**False**: The surrogate key column is created as `IDENTITY` with the Snowflake defaults (start 1, increment 1)<br/>**Note:** Surrogate key start and increment values can only be overridden during the initial deployment. |
+| **Surrogate Key Start Value(Enabled for Surrogate Key Override)** | Starting value of the surrogate key identity column. Defaults to 1. |
+| **Surrogate Key Increment(Enabled for Surrogate Key Override)** | Step by which the surrogate key identity column increases for each new row. Defaults to 1. |
 | **Pre-SQL** | SQL to execute before data insert operation |
 | **Post-SQL** | SQL to execute after data insert operation |
 
@@ -243,6 +246,10 @@ When deployed for the first time into an Environment the Persistent Stage Node w
 | **Stage** | **Description** |
 |-----------|----------------|
 | **Create Persistent Table** | This will execute a CREATE OR REPLACE statement and create a table in the target Environment |
+
+> 📘 **Surrogate Key Override**
+>
+> The Surrogate Key Start Value and Surrogate Key Increment are applied only when the table is created. Changing them after the initial deployment does not alter the identity settings of the existing Persistent Stage table; the table must be recreated for new values to take effect.
 
 #### Persistent Stage Redeployment
 
@@ -337,6 +344,9 @@ The Dimension Node type has two configuration groups:
 | **Distinct** | Toggle: True or False<br/>**True**: Group by All is invisible. DISTINCT data is chosen for processing<br/>**False**: Group by All is visible |
 | **Group by All** | Toggle: True or False<br/>**True**: DISTINCT is invisible. Data is grouped by all columns for processing<br/>**False**: DISTINCT is visible |
 | **Order By** | Toggle: True or False<br/>**True**: Sort column and sort order drop down are visible and are required to form order by clause<br/>**False**: Sort column and sort order drop down are invisible |
+| **Surrogate Key Override** | Toggle: True or False<br/>Visible only when Create As is Table or Transient Table.<br/>**True**: Surrogate Key Start Value and Surrogate Key Increment are visible, and the surrogate key column is created as `IDENTITY(<start>, <increment>)`<br/>**False**: The surrogate key column is created as `IDENTITY` with the Snowflake defaults (start 1, increment 1)<br/>**Note:** Surrogate key start and increment values can only be overridden during the initial deployment. |
+| **Surrogate Key Start Value(Enabled for Surrogate Key Override)** | Starting value of the surrogate key identity column. Defaults to 1. |
+| **Surrogate Key Increment(Enabled for Surrogate Key Override)** | Step by which the surrogate key identity column increases for each new row. Defaults to 1. |
 | **Zero Key Record Options** |Add custom zero key record values for : <br/> -Default Surrogate Key Value<br/>  -Default String Value <br/> -Default Date Value (Date Format DD-MM-YYYY) <br/>-Default Timestamp Value (Timestamp Format YYYY-MM-DD HH24:MI:SS.FF) <br/> -Default Boolean Value|
 | **Advanced Zero Key Record Options** | Toggle: True or False<br/>**True**: Select Columns and the default value of the column for zero key record <br/>**False**: Advanced Zero Key Record Options not enabled|
 | **Pre-SQL** | SQL to execute before data insert operation |
@@ -375,6 +385,10 @@ When deployed for the first time into an Environment the Dimension Node of mater
 |-----------|----------------|
 | **Create Dimension Table** | This will execute a CREATE OR REPLACE statement and create a table in the target Environment |
 | **Create Dimension View** | This will execute a CREATE OR REPLACE statement and create a view in the target Environment |
+
+> 📘 **Surrogate Key Override**
+>
+> The Surrogate Key Start Value and Surrogate Key Increment are applied only when the table is created. Changing them after the initial deployment does not alter the identity settings of the existing Dimension table; the table must be recreated for new values to take effect.
 
 #### Dimension Redeployment
 

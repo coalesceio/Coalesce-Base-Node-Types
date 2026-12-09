@@ -17,17 +17,20 @@ does not permit copying or modification for any other purpose.
 
 	CREATE OR REPLACE TABLE {{ ref_no_link(node.location.name, node.name) }}
 	(
-		{% for col in columns %}
+		{%- for col in columns %}
 			"{{ col.name }}" {{ col.dataType }}
-			{% if col.isSurrogateKey %}
-		        identity
-			{% endif %}
-			{%- if not col.nullable %} NOT NULL
-				{%- if col.defaultValue | length > 0 %} DEFAULT {{ col.defaultValue }}{% endif %}
-			{% endif %}
-			{%- if col.description | length > 0 %} COMMENT '{{ col.description | escape }}'{% endif %}
-			{%- if not loop.last -%}, {% endif %}
-		{% endfor %}
+			{%- if col.isSurrogateKey %}
+              {%- if config.surrogateKeyOverride %}
+                 identity({{ config.identityStart | default(1, true) }}, {{ config.identityIncrement | default(1, true) }})
+              {%- else %}
+                 identity
+              {%- endif %}
+            {%- endif %}
+			{%- if not col.nullable %} NOT NULL {%- endif %}
+				{%- if col.defaultValue | length > 0 %} DEFAULT {{ col.defaultValue }}{%- endif %}
+			{%- if col.description | length > 0 %} COMMENT '{{ col.description | escape }}'{%- endif %}
+			{%- if not loop.last %}, {% endif %}
+		{%- endfor %}
 	)
 	{%- if node.description | length > 0 %} COMMENT = '{{ node.description | escape }}'{% endif %}
 
@@ -46,31 +49,31 @@ does not permit copying or modification for any other purpose.
 
 	CREATE OR REPLACE VIEW {{ ref_no_link(node.location.name, node.name) }}
 	(
-		{% for col in columns %}
+		{%- for col in columns %}
 			"{{ col.name }}"
 			{%- if col.description | length > 0 %} COMMENT '{{ col.description | escape }}'{% endif %}
 			{%- if not loop.last -%},{% endif %}
-		{% endfor %}
+		{%- endfor %}
 	)
 	{%- if node.description | length > 0 %} COMMENT = '{{ node.description | escape }}'{% endif %}
 	AS
-	{% for source in sources %}
+	{%- for source in sources %}
 
-		{% if loop.first %}SELECT {% endif %}
-		{% if config.selectDistinct %}DISTINCT{% endif %}
+		{%- if loop.first %} SELECT {% endif %}
+		{%- if config.selectDistinct %} DISTINCT {% endif %}
 
-		{% for col in source.columns %}
-			{% if col.isSurrogateKey or col.isSystemUpdateDate or col.isSystemCreateDate %}
+		{%- for col in source.columns %}
+			{%- if col.isSurrogateKey or col.isSystemUpdateDate or col.isSystemCreateDate %}
                 NULL
-			{% else %}
+			{%- else %}
                 {{ get_source_transform(col) }}
-			{% endif %}
+			{%- endif %}
 			AS "{{ col.name }}"
-			{%- if not loop.last -%}, {% endif %}
-		{% endfor %}
+			{%- if not loop.last %}, {% endif %}
+		{%- endfor %}
 		{{ source.join }}
-        {% if config.groupByAll %} GROUP BY ALL {% endif %}
-		{% if not loop.last %} UNION ALL {% endif %}
-	{% endfor %}
-{% endif %}
-{% endif %}
+        {%- if config.groupByAll %} GROUP BY ALL {%- endif %}
+		{%- if not loop.last %} UNION ALL {%- endif %}
+	{%- endfor %}
+{%- endif %}
+{%- endif %}

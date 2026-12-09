@@ -50,9 +50,10 @@ operation:
           stepCounter: e9617dea-892d-4910-9483-be3654c21d14
         config: {}
         dataType: VARCHAR(50)
+        defaultValue: "'Test'"
         description: ""
         name: CLAIM_NUMBER
-        nullable: true
+        nullable: false
         sourceColumnReferences:
           - columnReferences:
               - columnCounter: 64968318-4bc5-4e35-ba71-9a5af98d2134

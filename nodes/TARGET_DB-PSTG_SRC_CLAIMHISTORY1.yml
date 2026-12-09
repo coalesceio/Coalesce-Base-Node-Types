@@ -6,8 +6,14 @@ operation:
     deleteStrategy: NO DELETE
     dmlDelete: D
     groupByAll: false
+    identityIncrement: "1"
+    identityStart: "1"
     insertStrategy: UNION ALL
-    lastModifiedComparison: false
+    lastModifiedColumn:
+      columnCounter: ea3413e5-a1ea-4dd7-84e8-2363a9ae8cdc
+      name: SYSTEM_CREATE_DATE
+      stepCounter: 0a75208a-0ac8-4854-9820-9903a64f1505
+    lastModifiedComparison: true
     orderby: false
     orderbycolumn:
       items:
@@ -15,6 +21,7 @@ operation:
     postSQL: ""
     preSQL: ""
     selectDistinct: false
+    surrogateKeyOverride: false
     testsEnabled: false
     truncateBefore: false
     type2Dimension: false

@@ -1,0 +1,165 @@
+fileVersion: 1
+id: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+name: WRK_SRC_CLAIMHISTORY
+operation:
+  config:
+    asofColumn:
+      items:
+        - {}
+    asofJoin: true
+    asofJoinMain: false
+    asofJoinON: false
+    asofJoinUSING: false
+    groupByAll: false
+    insertStrategy: INSERT
+    orderby: false
+    orderbycolumn:
+      items:
+        - {}
+    postSQL: ""
+    preSQL: ""
+    selectDistinct: false
+    testsEnabled: false
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: TARGET_DB
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ff356f1d-f6f6-45d0-9ebe-ab2f8ad4143e
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: NUMBER(10,0)
+        description: ""
+        name: CLAIM_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 05a6a836-87fe-421a-8263-c0a81f93b486
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5fc2fac8-42fa-48ef-bace-26b0b79eed27
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: VARCHAR(50)
+        description: ""
+        name: CLAIM_NUMBER
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 27b03184-44e0-407d-88ed-c2553e2b64fd
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: "'Test'"
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: dc216601-a6be-4696-8a2e-706ab2dd8b62
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: NUMBER(10,0)
+        description: ""
+        name: CUSTOMER_ID
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: fb80266e-ddd2-4e66-be58-417182e516ca
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 1a0d1d45-6da1-428a-9937-5a8fba152d68
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: VARCHAR(50)
+        description: ""
+        name: CLAIM_TYPE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 50a34502-c00f-4f90-b76d-fc5ca924f3e1
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: b8bc3f16-9563-48ed-a377-1aee1abc0df6
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: NUMBER(12,2)
+        description: ""
+        name: CLAIM_AMOUNT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4ad6b4d5-a64d-463c-bd53-c6de796e3e25
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: d34b9298-5c9b-428d-9ae1-758af608d783
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: VARCHAR(30)
+        description: ""
+        name: CLAIM_STATUS
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e1bfb205-58bb-4860-9160-003423a3572b
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 028e3ae0-1a2a-4d64-997e-d01a52d3bc20
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: DATE
+        description: ""
+        name: CLAIM_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 617e3cf4-9470-4ce7-95e0-ecd2c6824d56
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 64c8b9ab-b91a-48ae-8ed0-60e92f4b00a1
+          stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
+        config: {}
+        dataType: TIMESTAMP_NTZ(9)
+        description: ""
+        name: LAST_UPDATED
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: cb80ac4a-95ae-4e47-b6ad-4abf7945a1ea
+                stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          SRC_CLAIMHISTORY: adb6ed84-beaf-49ba-bb86-9a6523914920
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SOURCE_DATA
+            nodeName: SRC_CLAIMHISTORY
+        join:
+          joinCondition: FROM  {{ ref('SOURCE_DATA', 'SRC_CLAIMHISTORY') }} SRC_CLAIMHISTORY
+        name: WRK_SRC_CLAIMHISTORY
+        noLinkRefs: []
+  name: WRK_SRC_CLAIMHISTORY
+  overrideSQL: false
+  schema: ""
+  sqlType: "204"
+  type: sql
+  version: 1
+type: Node

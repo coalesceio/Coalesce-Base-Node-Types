@@ -17,7 +17,7 @@ operation:
     postSQL: ""
     preSQL: ""
     selectDistinct: false
-    surrogateKeyOverride: false
+    surrogateKeyOverride: true
     testsEnabled: false
     truncateBefore: false
     type2Dimension: false

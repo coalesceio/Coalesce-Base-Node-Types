@@ -50,6 +50,7 @@ operation:
           stepCounter: 5153bab0-7c03-4a9e-9b55-61dc611c5c7a
         config: {}
         dataType: VARCHAR(50)
+        defaultValue: "'Test'"
         description: ""
         name: CLAIM_NUMBER
         nullable: false
@@ -57,7 +58,7 @@ operation:
           - columnReferences:
               - columnCounter: 27b03184-44e0-407d-88ed-c2553e2b64fd
                 stepCounter: adb6ed84-beaf-49ba-bb86-9a6523914920
-            transform: "'Test'"
+            transform: ""
       - appliedColumnTests: {}
         columnReference:
           columnCounter: dc216601-a6be-4696-8a2e-706ab2dd8b62

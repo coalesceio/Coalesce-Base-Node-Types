@@ -62,6 +62,7 @@ operation:
         config: {}
         dataType: NUMBER(10,0)
         description: ""
+        isBusinessKey: true
         name: CLAIM_ID
         nullable: true
         sourceColumnReferences:

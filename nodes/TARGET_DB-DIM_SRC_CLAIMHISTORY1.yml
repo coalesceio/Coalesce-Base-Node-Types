@@ -25,6 +25,7 @@ operation:
     postSQL: ""
     preSQL: ""
     selectDistinct: false
+    surrogateKeyOverride: false
     testsEnabled: false
     truncateBefore: false
     type2Dimension: false
